@@ -1,7 +1,7 @@
 import { useSelector } from "react-redux";
 import { modalActions } from "../../store/modalSlice";
 import cart from "../../util/icons/icons8-carrito-de-compras-24.png";
-import DropDownProducts from "../product/dropdownProducts";
+import DropDownProducts from "../shop/dropdownProducts";
 import { useHeaderContext } from "../../store/HeaderContext";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";

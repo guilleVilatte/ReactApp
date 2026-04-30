@@ -1,7 +1,7 @@
 import { configureStore } from "@reduxjs/toolkit";
 import cartSlice from "./cartSlice";
 import { modalReducer } from "./modalSlice";
-import { cardCategoriesReducer } from "./cardCategoriesSlice";import {Suspense} from 'react'
+import { cardCategoriesReducer } from "./cardCategoriesSlice";
 import { toastifyReducer } from "./toastifySlice";
 import { questionReducer } from "./questionSlice";
 

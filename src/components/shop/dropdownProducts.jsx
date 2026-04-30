@@ -4,15 +4,7 @@ import "../../styles/dropdownproducts.css";
 import { useHeaderContext } from "../../store/HeaderContext";
 
 const DropDownProducts = () => {
-  const { 
-    navigate,
-    underline, 
-    underlineStyle, 
-    sectionStyle, 
-    setUnderline,
-    handlePrincipalPagesClick
-   } =
-    useHeaderContext();
+  const { navigate, underline, underlineStyle, sectionStyle, setUnderline, handlePrincipalPagesClick } = useHeaderContext();
 
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const timerRef = useRef(null);
@@ -49,25 +41,19 @@ const DropDownProducts = () => {
   return (
     <ul className="relative p-5 xl:p-8">
       <li
-        className={
-          underline === "products"
-            ? `${sectionStyle} border-b-2 border-morao`
-            : `${sectionStyle}`
-        }
+        className={underline === "products" ? `${sectionStyle} border-b-2 border-morao` : `${sectionStyle}`}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
       >
         PRODUCTOS
-        {underline !== "products" ? (
-                  <span className={underlineStyle}></span>
-                ) : (
-                  ""
-                )}
+        {underline !== "products" ? <span className={underlineStyle}></span> : ""}
       </li>
       <div
         onMouseEnter={handleDropdownMouseEnter}
         onMouseLeave={handleDropdownMouseLeave}
-        className={`dropdown absolute left-[-100%] flex bg-white w-auto mt-2 p-2 shadow-lg z-50 transition-all transform -translate-x-1/2 duration-400 ease-out translate-x-[40%] ${dropdownOpen ? "opacity-100" : "opacity-0 pointer-events-none"}`}
+        className={`dropdown absolute left-[-100%] flex bg-white w-auto mt-2 p-2 shadow-lg z-50 transition-all transform -translate-x-1/2 duration-400 ease-out translate-x-[40%] ${
+          dropdownOpen ? "opacity-100" : "opacity-0 pointer-events-none"
+        }`}
       >
         <ul className="p-1 font-cinzel text-left">
           <div className="relative w-64 align-left">
@@ -78,8 +64,8 @@ const DropDownProducts = () => {
           <li
             className="m-2 cursor-pointer text-black hover:text-morao"
             onClick={() => {
-              handleSectionClick("carteles")
-              handlePrincipalPagesClick("products")
+              handleSectionClick("carteles");
+              handlePrincipalPagesClick("products");
             }}
           >
             Carteles
@@ -87,8 +73,8 @@ const DropDownProducts = () => {
           <li
             className="m-2 cursor-pointer text-black hover:text-morao"
             onClick={() => {
-              handleSectionClick("accesorios")
-              handlePrincipalPagesClick("products")
+              handleSectionClick("accesorios");
+              handlePrincipalPagesClick("products");
             }}
           >
             Accesorios
@@ -96,8 +82,8 @@ const DropDownProducts = () => {
           <li
             className="m-2 cursor-pointer text-black hover:text-morao"
             onClick={() => {
-              handleSectionClick("pinchos")
-              handlePrincipalPagesClick("products")
+              handleSectionClick("pinchos");
+              handlePrincipalPagesClick("products");
             }}
           >
             Pinchos
@@ -105,17 +91,17 @@ const DropDownProducts = () => {
           <li
             className="m-2 cursor-pointer text-black hover:text-morao"
             onClick={() => {
-              handleSectionClick("moviliario")
-              handlePrincipalPagesClick("products")
+              handleSectionClick("moviliario");
+              handlePrincipalPagesClick("products");
             }}
           >
             Moviliario
           </li>
           <li
             className="m-2 cursor-pointer text-black hover:text-morao"
-            onClick={() =>{
-              handleSectionClick("fogones")
-              handlePrincipalPagesClick("products")
+            onClick={() => {
+              handleSectionClick("fogones");
+              handlePrincipalPagesClick("products");
             }}
           >
             Fogones
@@ -123,8 +109,8 @@ const DropDownProducts = () => {
           <li
             className="m-2 cursor-pointer text-black hover:text-morao"
             onClick={() => {
-              handleSectionClick("iluminación")
-              handlePrincipalPagesClick("products")
+              handleSectionClick("iluminación");
+              handlePrincipalPagesClick("products");
             }}
           >
             Iluminación
@@ -136,18 +122,10 @@ const DropDownProducts = () => {
             <span className="absolute left-0 bottom-0 w-full h-[2px] bg-morao bg-opacity-25"></span>
           </div>
           <ul>
-            <li className="m-2 cursor-pointer text-black hover:text-morao">
-              Tendencias
-            </li>
-            <li className="m-2 cursor-pointer text-black hover:text-morao">
-              Nuevos productos
-            </li>
-            <li className="m-2 cursor-pointer text-black hover:text-morao">
-              Ofertas
-            </li>
-            <li className="m-2 cursor-pointer text-black hover:text-morao">
-              Los mas vendidos
-            </li>
+            <li className="m-2 cursor-pointer text-black hover:text-morao">Tendencias</li>
+            <li className="m-2 cursor-pointer text-black hover:text-morao">Nuevos productos</li>
+            <li className="m-2 cursor-pointer text-black hover:text-morao">Ofertas</li>
+            <li className="m-2 cursor-pointer text-black hover:text-morao">Los mas vendidos</li>
           </ul>
         </div>
         <div className="w-64">

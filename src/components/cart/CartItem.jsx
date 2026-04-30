@@ -1,7 +1,7 @@
-import plusIcon from "../util/icons/suma.png";
-import lessIcon from "../util/icons/resta.png";
-import Button from "./generals/button";
-import { cartActions } from "../store/cartSlice";
+import plusIcon from "../../util/icons/suma.png";
+import lessIcon from "../../util/icons/resta.png";
+import Button from "../common/button";
+import { cartActions } from "../../store/cartSlice";
 import { useDispatch } from "react-redux";
 
 const CartItem = (props) => {
@@ -15,7 +15,7 @@ const CartItem = (props) => {
         name,
         image,
         price,
-      }),
+      })
     );
   };
 
@@ -29,9 +29,7 @@ const CartItem = (props) => {
         <img src={`/pinchos/${image}`} alt="foti" />
       </div>
       <div className="flex">
-        <p className="flex w-96 place-items-center">
-          {name} -precio unitario: ${price} -{" "}
-        </p>
+        <p className="flex w-96 place-items-center">{name} -precio unitario: ${price} - </p>
         <div className="max-h-10">
           <Button classes="cartItem" onClick={addItem}>
             <img src={plusIcon} alt="suma" />

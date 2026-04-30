@@ -1,17 +1,16 @@
 import { useLocation, useNavigate } from "react-router-dom";
-import Button from "../generals/button";
+import Button from "../common/button";
 import "../../styles/home.css";
 import { useCallback, useEffect } from "react";
-import HomeCardDisplayer from "../homeCardDisplayer";
-import SlideCards from "../slideCards";
-
+import HomeCardDisplayer from "../home/HomeCardDisplayer";
+import SlideCards from "../home/SlideCards";
 
 const Home = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const path = location.pathname;
 
-  const handleAnimationRender = useCallback(()=>{
+  const handleAnimationRender = useCallback(() => {
     const moraOneElement = document.querySelector(".mora-one");
     const moraTwoElement = document.querySelector(".mora-two");
     const manuscritaElement = document.querySelector(".manuscrita");
@@ -24,8 +23,8 @@ const Home = () => {
       tendenciasElement?.classList.add("active");
     };
 
-      addActiveClass();
-  },[path])
+    addActiveClass();
+  }, [path]);
 
   useEffect(() => {
     if (path === "/") {
@@ -33,35 +32,20 @@ const Home = () => {
     }
   }, [handleAnimationRender, path]);
 
-  
   return (
     <>
-      <div
-      className="block lg:hidden flex h-64 text-2xl text-center bg-cover bg-center"
-      style={{backgroundImage: 'url(/pinchos/DSC_2861.jpg)'}} 
-      >
+      <div className="block lg:hidden flex h-64 text-2xl text-center bg-cover bg-center" style={{ backgroundImage: "url(/pinchos/DSC_2861.jpg)" }}>
         <p className="pl-4 pt-12 text-morao font-bold font-josefin ">RENOVÁ</p>
         <p className="pt-16 font-lobster font-bold text-black">tú jardín</p>
       </div>
-      <div 
-      className="hidden lg:block realative text-center lg:h-screen w-full bg-cover bg-center"
-      style={{backgroundImage: 'url(/pinchos/DSC_2861.jpg)'}}
-      >
+      <div className="hidden lg:block realative text-center lg:h-screen w-full bg-cover bg-center" style={{ backgroundImage: "url(/pinchos/DSC_2861.jpg)" }}>
         <div>
-          <h1 className="mora-one absolute top-52 inset-x-2/3 text-8xl text-morao font-bold font-josefin">
-            RENOVÁ
-          </h1>
-          <h1 className="mora-two absolute top-72 inset-x-3/4 text-stone-800 text-7xl font-bold font-josefin">
-            TU
-          </h1>
-          <h1 className="manuscrita absolute inset-x-2/3 inset-y-1/3 text-stone-800 text-8xl font-bold font-lobster">
-            jardín
-          </h1>
+          <h1 className="mora-one absolute top-52 inset-x-2/3 text-8xl text-morao font-bold font-josefin">RENOVÁ</h1>
+          <h1 className="mora-two absolute top-72 inset-x-3/4 text-stone-800 text-7xl font-bold font-josefin">TU</h1>
+          <h1 className="manuscrita absolute inset-x-2/3 inset-y-1/3 text-stone-800 text-8xl font-bold font-lobster">jardín</h1>
         </div>
         <div className="tendencias absolute left-32 inset-y-3/4 m-8">
-          <h1 className="text-6xl text-morao font-josefin font-bold border-b-4 border-stone-800 ">
-            Tendencias
-          </h1>
+          <h1 className="text-6xl text-morao font-josefin font-bold border-b-4 border-stone-800 ">Tendencias</h1>
           <Button classes="detail" onClick={() => navigate("shop")}>
             Ir a la tienda
           </Button>
@@ -76,9 +60,7 @@ const Home = () => {
           Cristobal es sinónimo de diseño y decoración.
           Conoce en nuestra tienda la nueva colección
         </p>
-        <Button>
-          VER MÁS
-        </Button>
+        <Button>VER MÁS</Button>
       </div>
       <div className="hidden lg:block">
         <SlideCards />

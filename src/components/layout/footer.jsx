@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { categories } from "../../util/products";
-import Button from "../generals/button";
+import Button from "../common/button";
 import { useRef, useState } from "react";
 import { useHeaderContext } from "../../store/HeaderContext";
 

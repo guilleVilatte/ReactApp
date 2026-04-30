@@ -64,20 +64,11 @@ const ImagesCardCategories = ({ catId, image }) => {
   }
 
   return (
-    <div
-      className="relative m-4 w-64 h-72 bg-cover bg-center"
-      style={{backgroundImage: `url(/pinchos/${image})`}}
-    >
-      <p
-        className={`absolute m-2 text-stone-800 ${dStyl.posName} text-${dStyl.nFontSize} font-lobster ${dStyl.description !== "" && "border-b-2 border-stone-800"} `}
-      >
+    <div className="relative m-4 w-64 h-72 bg-cover bg-center" style={{ backgroundImage: `url(/pinchos/${image})` }}>
+      <p className={`absolute m-2 text-stone-800 ${dStyl.posName} text-${dStyl.nFontSize} font-lobster ${dStyl.description !== "" && "border-b-2 border-stone-800"} `}>
         {dStyl.name}
       </p>
-      <p
-        className={`absolute m-2 text-morao ${dStyl.posDesc} font-josefin font-bold text-${dStyl.dFontSize}`}
-      >
-        {dStyl.description}
-      </p>
+      <p className={`absolute m-2 text-morao ${dStyl.posDesc} font-josefin font-bold text-${dStyl.dFontSize}`}>{dStyl.description}</p>
     </div>
   );
 };

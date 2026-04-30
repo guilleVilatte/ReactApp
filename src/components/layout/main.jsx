@@ -5,15 +5,15 @@ import { toast, Bounce } from "react-toastify";
 
 import { HeaderProvider } from "../../store/HeaderContext";
 import Header from "./header";
-import Modal from "../modal";
-import Cart from "../cart";
+import Modal from "../ui/Modal";
+import Cart from "../cart/Cart";
 import { modalActions } from "../../store/modalSlice";
 import Footer from "./footer";
-import ItemDetails from "../itemDetails";
+import ItemDetails from "../shop/ItemDetails";
 import ScrollToTop from "../scrollToTop";
-import Loader from "../generals/loader";
-import FormConfirm from "../formCorfirmShopping";
-import Toastify from "../generals/toastify";
+import Loader from "../common/loader";
+import FormConfirmShopping from "../checkout/FormConfirmShopping";
+import Toastify from "../common/toastify";
 import { toastifyActions } from "../../store/toastifySlice";
 
 const Main = () => {
@@ -90,7 +90,7 @@ const Main = () => {
         <Modal isOpen={isOpen} onClose={onClose}>
           {cartModal && <Cart />}
           {detailModal && <ItemDetails />}
-          {formModal && <FormConfirm />}
+          {formModal && <FormConfirmShopping />}
         </Modal>
         <div>
           <main>
