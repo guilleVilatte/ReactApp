@@ -12,9 +12,9 @@ const FormConfirm = () => {
 
     const cart = useSelector(state => state.cart.items);
     const dispatch = useDispatch();
-    const emailjsPublicKey = "LX6IFJ6QnsUVb38ex";
-    const serviceId = "cristobalHomePage";
-    const templateId = "template_pdbm214";
+    const emailjsPublicKey = process.env.REACT_APP_EMAILJS_PUBLIC_KEY;
+    const serviceId = process.env.REACT_APP_EMAILJS_SERVICE_ID;
+    const templateId = process.env.REACT_APP_EMAILJS_TEMPLATE_ID;
 
     const inputClass = "w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-400";
 
@@ -44,27 +44,19 @@ const FormConfirm = () => {
         email: "",
     };
 
-    const sendEmail = (formData) => {
-        emailjs
-            .send(serviceId, templateId, formData, emailjsPublicKey)
-            .then(
-                (result) => {
-                    console.log("Email sent:", result.text);
-                    alert("Order email sent successfully!");
-                },
-                (error) => {
-                    console.log("Error:", error.text);
-                    alert("Failed to send email.");
-                }
-            );
+    const sendEmail = async (formData) => {
+        if (!emailjsPublicKey || !serviceId || !templateId) {
+            throw new Error("Missing EmailJS environment variables.");
+        }
+
+        await emailjs.send(serviceId, templateId, formData, emailjsPublicKey);
     };
 
     const formatCartItems = (cart) => {
         return cart.map(item => `${item.name} x ${item.quantity}`).join(", ");
     };
 
-    const handleSubmit = (values, { resetForm }) => {
-        console.log("arriveing to handleSubmittion");
+    const handleSubmit = async (values, { resetForm }) => {
         const formData = {
             name: values.name,
             movil: values.movil,
@@ -75,12 +67,15 @@ const FormConfirm = () => {
             cartItems: formatCartItems(cart),
         };
 
-        sendEmail(formData);
-        console.log(formData);
-        resetForm();
-        dispatch(cartActions.clearCart());
-        dispatch(toastifyActions.handleDisplayToastify("orderSend"));
-        dispatch(modalActions.closeModalHandler());
+        try {
+            await sendEmail(formData);
+            resetForm();
+            dispatch(cartActions.clearCart());
+            dispatch(toastifyActions.handleDisplayToastify("orderSend"));
+            dispatch(modalActions.closeModalHandler());
+        } catch {
+            dispatch(toastifyActions.handleDisplayToastify("orderSendError"));
+        }
     };
     return (
         <div className="font-josefin px-6 py-4 bg-white rounded-md shadow-md max-w-xl mx-auto">
